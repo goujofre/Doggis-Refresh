@@ -1,0 +1,158 @@
+/* ============================================================
+   NAVBAR — variante página Productos
+   ============================================================ */
+
+.navbar--productos .navbar__app-btn {
+  display: none;
+}
+
+/* ============================================================
+   BARRA DE CATEGORÍAS (sticky)
+   ============================================================ */
+
+.cat-tabs {
+  background: var(--color-white);
+  border-bottom: 2px solid var(--color-border);
+  padding: 0 32px;
+  position: sticky;
+  top: var(--nav-height-desktop);
+  z-index: 90;
+}
+
+.cat-tabs__desktop {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cat-tabs__desktop::-webkit-scrollbar {
+  display: none;
+}
+
+.cat-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  white-space: nowrap;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.cat-tab:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.cat-tab.active {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border-color: var(--color-primary);
+}
+
+.cat-tab__icon {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+/* Dropdown mobile (oculto en desktop) */
+.cat-tabs__mobile {
+  display: none;
+  padding: 10px 0;
+}
+
+.cat-tabs__select {
+  width: 100%;
+  padding: 12px 44px 12px 20px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: var(--font-family);
+  color: var(--color-primary);
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--color-white)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23E31C23' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")
+    no-repeat right 16px center;
+  background-size: 18px;
+  cursor: pointer;
+}
+
+/* ============================================================
+   GRID DE PRODUCTOS
+   ============================================================ */
+
+.product-section {
+  padding: 32px 0 48px;
+  min-height: 60vh;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+/* Estado vacío cuando no hay productos en la categoría */
+.product-grid:empty::after {
+  content: 'No hay productos en esta categoría.';
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--color-subtext);
+  padding: 60px 0;
+  font-size: 1rem;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 1100px) {
+  .product-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .cat-tabs {
+    padding: 0 16px;
+    top: var(--nav-height-mobile);
+  }
+
+  .cat-tabs__desktop {
+    display: none;
+  }
+
+  .cat-tabs__mobile {
+    display: block;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .product-section {
+    padding: 20px 0 40px;
+  }
+}
+
+@media (max-width: 400px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}

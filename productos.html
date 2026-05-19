@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doggis — Productos</title>
+  <meta name="description" content="Elige tu hot dog favorito. Hot Dogs, Combos, Snacks, Bebidas y Postres Doggis.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/productos.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER / NAVBAR
+       ============================================================ -->
+  <header>
+    <nav class="navbar navbar--productos" aria-label="Navegación principal">
+
+      <!-- Izquierda desktop -->
+      <div class="navbar__left">
+        <a href="#sucursales" class="navbar__link navbar__desktop-only">Sucursales</a>
+        <a href="#promociones" class="navbar__link navbar__desktop-only">Promociones</a>
+
+        <!-- Izquierda mobile -->
+        <button class="navbar__hamburger navbar__mobile-only" aria-label="Abrir menú">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <!-- Centro: Logo -->
+      <div class="navbar__center">
+        <a href="index.html" class="navbar__logo">
+          <img src="images/recursos/logo.webp" alt="Doggis" width="120" height="40">
+        </a>
+      </div>
+
+      <!-- Derecha -->
+      <div class="navbar__right">
+        <!-- Botón app solo existe en home; productos.css lo oculta con .navbar--productos -->
+        <button class="btn btn--dark btn--pill navbar__app-btn navbar__desktop-only">
+          Descargar App
+        </button>
+        <button class="navbar__icon-btn" aria-label="Iniciar sesión">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+          </svg>
+        </button>
+        <button class="navbar__icon-btn" aria-label="Ver carrito">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM5.83 6H19l-1.68 8.39c-.16.8-.87 1.36-1.68 1.36H8.36c-.8 0-1.51-.54-1.7-1.32L4.27 4H2V2h3.27l.56 4zM5.83 6l1.44 7h9.46L18 6H5.83z"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Barra anunciadora mobile -->
+    <div class="announce-bar">
+      <button class="btn btn--dark btn--pill">Descargar App</button>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       BARRA DE CATEGORÍAS
+       ============================================================ -->
+  <nav class="cat-tabs" role="tablist" aria-label="Categorías de productos">
+
+    <!-- Tabs desktop -->
+    <div class="cat-tabs__desktop">
+      <button class="cat-tab active" role="tab" aria-selected="true" data-cat="hot-dogs">
+        <span class="cat-tab__icon">&#x1F32D;</span>
+        <span>Hot Dogs</span>
+      </button>
+      <button class="cat-tab" role="tab" aria-selected="false" data-cat="combos">
+        <span class="cat-tab__icon">&#x1F374;</span>
+        <span>Combos</span>
+      </button>
+      <button class="cat-tab" role="tab" aria-selected="false" data-cat="snacks">
+        <span class="cat-tab__icon">&#x1F35F;</span>
+        <span>Snacks</span>
+      </button>
+      <button class="cat-tab" role="tab" aria-selected="false" data-cat="bebidas">
+        <span class="cat-tab__icon">&#x1F964;</span>
+        <span>Bebidas</span>
+      </button>
+      <button class="cat-tab" role="tab" aria-selected="false" data-cat="postres">
+        <span class="cat-tab__icon">&#x1F366;</span>
+        <span>Postres</span>
+      </button>
+    </div>
+
+    <!-- Dropdown mobile -->
+    <div class="cat-tabs__mobile">
+      <select class="cat-tabs__select" id="cat-select-mobile" aria-label="Seleccionar categoría">
+        <option value="hot-dogs">&#x1F32D; Hot Dogs</option>
+        <option value="combos">&#x1F374; Combos</option>
+        <option value="snacks">&#x1F35F; Snacks</option>
+        <option value="bebidas">&#x1F964; Bebidas</option>
+        <option value="postres">&#x1F366; Postres</option>
+      </select>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       GRID DE PRODUCTOS
+       ============================================================ -->
+  <main>
+    <div class="container">
+      <section
+        class="product-section"
+        id="product-section"
+        aria-label="Listado de productos"
+        aria-live="polite"
+      >
+        <div class="product-grid" id="product-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/productos.js"></script>
+</body>
+</html>

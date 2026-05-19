@@ -1,0 +1,331 @@
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--nav-height-desktop);
+  background: var(--color-white);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 0 32px;
+}
+
+.navbar__left,
+.navbar__right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex: 1;
+}
+
+.navbar__right {
+  justify-content: flex-end;
+}
+
+.navbar__center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.navbar__logo img {
+  height: 40px;
+  width: auto;
+}
+
+.navbar__link {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  transition: color var(--transition);
+}
+
+.navbar__link:hover {
+  color: var(--color-primary);
+}
+
+.navbar__icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--color-text);
+  transition: background var(--transition), color var(--transition);
+}
+
+.navbar__icon-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--color-primary);
+}
+
+.navbar__icon-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.navbar__login {
+  width: auto;
+  gap: 6px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+}
+
+.navbar__login-text {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* Hamburger */
+.navbar__hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+}
+
+.navbar__hamburger span {
+  display: block;
+  height: 2px;
+  background: var(--color-text);
+  border-radius: 2px;
+  transition: background var(--transition);
+}
+
+.navbar__hamburger:hover span {
+  background: var(--color-primary);
+}
+
+/* Visibility helpers */
+.navbar__mobile-only {
+  display: none;
+}
+
+/* Mobile announce bar */
+.announce-bar {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--color-black);
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: var(--radius-btn);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+  transition: background var(--transition), transform var(--transition);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-dk);
+}
+
+.btn--dark {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.btn--dark:hover {
+  background: #333;
+}
+
+.btn--pill {
+  border-radius: var(--radius-pill);
+}
+
+.btn--outline {
+  background: transparent;
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn--outline:hover {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* ============================================================
+   PRODUCT CARD
+   ============================================================ */
+
+.card {
+  background: var(--color-white);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-3px);
+}
+
+.card__img-wrap {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card__price-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-weight: 900;
+  font-size: 0.85rem;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.card__body {
+  padding: 12px 14px 14px;
+}
+
+.card__name {
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 3px;
+}
+
+.card__desc {
+  font-size: 0.78rem;
+  color: var(--color-subtext);
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.card__footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.card__footer .btn {
+  font-size: 0.85rem;
+  padding: 8px 16px;
+}
+
+/* ============================================================
+   CAROUSEL SHELL
+   ============================================================ */
+
+.carousel {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.carousel__track {
+  display: flex;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+
+.carousel__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.carousel__btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: var(--color-text);
+  transition: background var(--transition), color var(--transition);
+  z-index: 10;
+}
+
+.carousel__btn:hover {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.carousel__btn--prev {
+  left: 12px;
+}
+
+.carousel__btn--next {
+  right: 12px;
+}
+
+/* ============================================================
+   RESPONSIVE — MOBILE
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .navbar {
+    height: var(--nav-height-mobile);
+    padding: 0 16px;
+  }
+
+  .navbar__logo img {
+    height: 32px;
+  }
+
+  .navbar__desktop-only {
+    display: none;
+  }
+
+  .navbar__mobile-only {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .announce-bar {
+    display: flex;
+  }
+
+  .navbar__left,
+  .navbar__right {
+    gap: 8px;
+  }
+}
