@@ -7,7 +7,7 @@ export function Header() {
     <header className="relative z-50 flex flex-col md:flex-row md:items-center px-6 py-6 md:py-10 max-w-7xl mx-auto w-full gap-4 md:gap-0">
       {/* Logo: mobile arriba centrado / desktop absoluto centrado */}
       <div className="flex justify-center md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2">
-        <img src={logo} alt="Doggis Logo" className="w-[100px] h-auto md:w-80" />
+        <img src={logo} alt="Doggis Logo" className="w-[180px] h-auto md:w-80" />
       </div>
 
       {/* Controles: barra debajo del logo en mobile, full width en desktop */}
